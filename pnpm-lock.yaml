@@ -10,13 +10,13 @@ importers:
     dependencies:
       '@rasenganjs/netlify':
         specifier: 1.0.0-beta.20
-        version: 1.0.0-beta.20(rasengan@2.0.0-beta.2(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
+        version: 1.0.0-beta.20(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
       '@rasenganjs/serve':
         specifier: 2.0.0-beta.1
-        version: 2.0.0-beta.1(rasengan@2.0.0-beta.2(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
+        version: 2.0.0-beta.1(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
       rasengan:
-        specifier: 2.0.0-beta.2
-        version: 2.0.0-beta.2(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
+        specifier: 2.0.0-beta.3
+        version: 2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
       react:
         specifier: ^19.0.0
         version: 19.2.8
@@ -536,8 +536,8 @@ packages:
     resolution: {integrity: sha512-u82N74LFzG8ca+dD8puPnplTXoGH4fTPpVGuIbt36G3qvNlkvfD0lEAZSxaly3KX8TS/L1A1gsCEmvKmBcVbkQ==}
     engines: {node: ^10 || ^12 || >=14}
 
-  rasengan@2.0.0-beta.2:
-    resolution: {integrity: sha512-27HuAub1zUiqI0NpndRCipRyl9AXMRa2FjeFJj1Mg769CMhiCPU1YghOqnkBflAl4e4N5GXaE8NZZHTEM8j8FA==}
+  rasengan@2.0.0-beta.3:
+    resolution: {integrity: sha512-PboX/8GX/Gq8kN2k4a1QEH5WzDki91ALM3wFBD5Q9TJFJPiuourafpgP5GJ91Ak809i4jtDLqzKfn2aPTG9OVw==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -786,10 +786,10 @@ snapshots:
 
   '@rasenganjs/futon@1.0.0-beta.3': {}
 
-  '@rasenganjs/netlify@1.0.0-beta.20(rasengan@2.0.0-beta.2(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))':
+  '@rasenganjs/netlify@1.0.0-beta.20(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))':
     dependencies:
       execa: 8.0.1
-      rasengan: 2.0.0-beta.2(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
+      rasengan: 2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
 
   '@rasenganjs/runtime@1.0.0-beta.3(@rasenganjs/futon@1.0.0-beta.3)':
     dependencies:
@@ -799,12 +799,12 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@rasenganjs/serve@2.0.0-beta.1(rasengan@2.0.0-beta.2(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))':
+  '@rasenganjs/serve@2.0.0-beta.1(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))':
     dependencies:
       '@rasenganjs/futon': 1.0.0-beta.3
       '@rasenganjs/runtime': 1.0.0-beta.3(@rasenganjs/futon@1.0.0-beta.3)
       get-port: 7.2.0
-      rasengan: 2.0.0-beta.2(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
+      rasengan: 2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
       source-map-support: 0.5.21
     transitivePeerDependencies:
       - bufferutil
@@ -1177,7 +1177,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.1
 
-  rasengan@2.0.0-beta.2(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)):
+  rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)):
     dependencies:
       '@rasenganjs/futon': 1.0.0-beta.3
       '@rasenganjs/runtime': 1.0.0-beta.3(@rasenganjs/futon@1.0.0-beta.3)
