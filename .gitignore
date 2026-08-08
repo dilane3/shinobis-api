@@ -39,3 +39,6 @@ dist-ssr
 # Local Vercel folder
 .vercel
 *.tsbuildinfo
+
+# Environment variables
+.env
