@@ -10,7 +10,9 @@ export default defineConfig(async () => {
     ssr: true,
     runtime: 'bun',
     vite: {
-      plugins: [rasengan({}), configure()],
+      plugins: [rasengan({
+        adapter: configure()
+      })],
     },
   };
 });
