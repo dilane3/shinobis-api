@@ -9,7 +9,7 @@
     "serve": "rasengan-serve ./dist"
   },
   "dependencies": {
-    "@rasenganjs/netlify": "1.0.0-beta.20",
+    "@rasenganjs/netlify": "1.0.0-beta.21",
     "@rasenganjs/serve": "2.0.0-beta.1",
     "rasengan": "2.0.0-beta.3",
     "react": "^19.0.0",

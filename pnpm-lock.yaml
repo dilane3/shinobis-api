@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@rasenganjs/netlify':
-        specifier: 1.0.0-beta.20
-        version: 1.0.0-beta.20(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
+        specifier: 1.0.0-beta.21
+        version: 1.0.0-beta.21(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
       '@rasenganjs/serve':
         specifier: 2.0.0-beta.1
         version: 2.0.0-beta.1(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
@@ -61,10 +61,10 @@ packages:
   '@rasenganjs/futon@1.0.0-beta.3':
     resolution: {integrity: sha512-Q139F+MEQ+FqofUJl6fTMyJ3me1Cn16H8fkE9xy5thTmMyiNAr0+Mr+rGNfy227axpmqqPAhx1N5gpE3e3yhFg==}
 
-  '@rasenganjs/netlify@1.0.0-beta.20':
-    resolution: {integrity: sha512-K7gLU0WWjRFIRz3UzEEp+byw1CknKYUsjpl1efGwHi/zFboHGGke4mkd4Ca3716KQJMu8h5pEkbJZu8iG+wBiQ==}
+  '@rasenganjs/netlify@1.0.0-beta.21':
+    resolution: {integrity: sha512-YGTpkC9H203wvdd88Lih31BAxP2gJ5EZHUcGBwvomyPeMuSyDd78KcNb3tuTgMGW+JkhNaQsUA/djDsZT7dx6w==}
     peerDependencies:
-      rasengan: ^2.0.0-beta.2
+      rasengan: ^2.0.0-beta.3
 
   '@rasenganjs/runtime@1.0.0-beta.3':
     resolution: {integrity: sha512-3nd+uMe+5gswl8mfKRlQZSladr10BdOH/PXOAneHP4dTaRAeL4WdjjHPB5U2pdx8UjlT1zyWYa7dp72fYu38BQ==}
@@ -786,7 +786,7 @@ snapshots:
 
   '@rasenganjs/futon@1.0.0-beta.3': {}
 
-  '@rasenganjs/netlify@1.0.0-beta.20(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))':
+  '@rasenganjs/netlify@1.0.0-beta.21(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))':
     dependencies:
       execa: 8.0.1
       rasengan: 2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
