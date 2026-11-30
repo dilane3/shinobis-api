@@ -30,6 +30,9 @@ importers:
         specifier: ^8.5.3
         version: 8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
     devDependencies:
+      '@cloudflare/workers-types':
+        specifier: ^5.20261129.1
+        version: 5.20261129.1
       '@types/node':
         specifier: '>=22.12.0'
         version: 26.2.0
@@ -47,6 +50,9 @@ importers:
         version: 8.2.1(@types/node@26.2.0)
 
 packages:
+
+  '@cloudflare/workers-types@5.20261129.1':
+    resolution: {integrity: sha512-jBsVCaw85CI+Unqy3XTwWu/jdKeZaHX92plaSJ8Gh5qvNguOwyNqWYlwiJDDYjNEMv5hU2BCW0HuMKB6yisPgg==}
 
   '@inquirer/external-editor@1.0.3':
     resolution: {integrity: sha512-RWbSrDiYmO4LbejWY7ttpxczuwQyZLBUyygsA9Nsv95hpzUWwnNTVQmAq3xuh7vNwCp07UTmE5i11XAEExx4RA==}
@@ -865,6 +871,8 @@ packages:
     engines: {node: '>=18'}
 
 snapshots:
+
+  '@cloudflare/workers-types@5.20261129.1': {}
 
   '@inquirer/external-editor@1.0.3(@types/node@26.2.0)':
     dependencies:

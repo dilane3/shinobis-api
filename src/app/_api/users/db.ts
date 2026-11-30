@@ -1,28 +1,48 @@
 // Not a `middleware.ts`/`*.route.ts` file, so the _api/ glob ignores it —
 // a plain module shared by the routes below. Uses @libsql/client instead
-// of node:sqlite: Netlify (and Vercel) functions have an ephemeral
-// filesystem, so a local file written by node:sqlite never survives
-// between invocations in production. libsql speaks the same SQL dialect
-// and, via its `file:` URL scheme, also works as a local file for dev —
-// only production needs a real Turso database (TURSO_DATABASE_URL /
-// TURSO_AUTH_TOKEN, see README for how to provision one).
-import 'dotenv/config';
+// of node:sqlite: Netlify, Vercel and Cloudflare Workers all have an
+// ephemeral (or absent) filesystem, so a local file written by node:sqlite
+// never survives between invocations in production. libsql speaks the
+// same SQL dialect and, via its `file:` URL scheme, also works as a local
+// file for dev — only production needs a real Turso database
+// (TURSO_DATABASE_URL / TURSO_AUTH_TOKEN, see README for how to provision
+// one).
+//
+// No `dotenv` here: it dynamically `require()`s `fs`, which Cloudflare
+// Workers can't satisfy ("Dynamic require of fs is not supported") — and
+// it's unneeded anyway, since Bun auto-loads `.env` for local dev and
+// every target platform injects env vars itself in production.
 import { createClient } from '@libsql/client';
 import path from 'node:path';
 
 export type User = { id: string; name: string };
 
-console.log({ env: {
-  TURSO_DATABASE_URL: process.env.TURSO_DATABASE_URL,
-  TURSO_AUTH_TOKEN: process.env.TURSO_AUTH_TOKEN,
-} })
+async function resolveTursoConfig(): Promise<{
+  url: string;
+  authToken?: string;
+}> {
+  // On Cloudflare Workers, env vars/secrets arrive as bindings, not
+  // `process.env` — read via `cloudflare:workers`, a module that only
+  // resolves inside an actual Workers runtime. Elsewhere (Bun/Node, e.g.
+  // Netlify/Vercel), the import throws and we fall back to `process.env`.
+  try {
+    const { env } = await import('cloudflare:workers');
 
-const db = createClient({
-  url:
-    process.env.TURSO_DATABASE_URL ??
-    `file:${path.join(process.cwd(), 'shinobi.sqlite')}`,
-  authToken: process.env.TURSO_AUTH_TOKEN,
-});
+    return {
+      url: (env as Record<string, string>).TURSO_DATABASE_URL,
+      authToken: (env as Record<string, string>).TURSO_AUTH_TOKEN,
+    };
+  } catch {
+    return {
+      url:
+        process.env.TURSO_DATABASE_URL ??
+        `file:${path.join(process.cwd(), 'shinobi.sqlite')}`,
+      authToken: process.env.TURSO_AUTH_TOKEN,
+    };
+  }
+}
+
+const db = createClient(await resolveTursoConfig());
 
 await db.execute(`
   CREATE TABLE IF NOT EXISTS users (

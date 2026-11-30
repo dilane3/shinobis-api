@@ -10,6 +10,13 @@ export default defineConfig(async () => {
     runtime: 'bun',
     vite: {
       plugins: [rasengan()],
+      build: {
+        // 'cloudflare:workers' is only resolvable inside an actual Workers
+        // runtime — db.ts feature-detects it with a dynamic import so the
+        // same build also runs locally (bun) and on Netlify/Vercel (node).
+        // Left unresolved here, it passes through untouched.
+        external: ['cloudflare:workers'],
+      },
     },
   };
 });
