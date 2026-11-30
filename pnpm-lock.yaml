@@ -11,18 +11,15 @@ importers:
       '@libsql/client':
         specifier: ^0.17.4
         version: 0.17.4
-      '@rasenganjs/netlify':
-        specifier: 1.0.0-beta.21
-        version: 1.0.0-beta.21(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
       '@rasenganjs/serve':
-        specifier: 2.0.0-beta.1
-        version: 2.0.0-beta.1(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
+        specifier: 2.0.0
+        version: 2.0.0(rasengan@2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
       dotenv:
         specifier: ^17.4.2
         version: 17.4.2
       rasengan:
-        specifier: 2.0.0-beta.3
-        version: 2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
+        specifier: 2.0.0
+        version: 2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
       react:
         specifier: ^19.0.0
         version: 19.2.8
@@ -124,24 +121,19 @@ packages:
   '@oxc-project/types@0.143.0':
     resolution: {integrity: sha512-u6JZdLBTLotrNC9Vd6vPssINdzcCzleKAH6EJKImQb7GtYvX5keN2dxkoK44stCc4tffE6QQRtZTXVSzsLUlWA==}
 
-  '@rasenganjs/futon@1.0.0-beta.3':
-    resolution: {integrity: sha512-Q139F+MEQ+FqofUJl6fTMyJ3me1Cn16H8fkE9xy5thTmMyiNAr0+Mr+rGNfy227axpmqqPAhx1N5gpE3e3yhFg==}
+  '@rasenganjs/futon@1.0.0':
+    resolution: {integrity: sha512-XeLxgVYPqDcWJolQ7AZcX+XL3Y4kh2y8FtOnEjsk32xcrTadlgJk2Rw+5wUk76bCuitcFX2TUTkUAFWmIXnGAA==}
 
-  '@rasenganjs/netlify@1.0.0-beta.21':
-    resolution: {integrity: sha512-YGTpkC9H203wvdd88Lih31BAxP2gJ5EZHUcGBwvomyPeMuSyDd78KcNb3tuTgMGW+JkhNaQsUA/djDsZT7dx6w==}
+  '@rasenganjs/runtime@1.0.1':
+    resolution: {integrity: sha512-fqQ8GvdW++Jl6lpvPua9VxO2egdXzrBbKV9Xk7G84Ec2Ma8fTpc01pT6JJ3fg5B7IYhKWnhJy/+IaR4tAPkV1Q==}
     peerDependencies:
-      rasengan: ^2.0.0-beta.3
+      '@rasenganjs/futon': ^1.0.0
 
-  '@rasenganjs/runtime@1.0.0-beta.3':
-    resolution: {integrity: sha512-3nd+uMe+5gswl8mfKRlQZSladr10BdOH/PXOAneHP4dTaRAeL4WdjjHPB5U2pdx8UjlT1zyWYa7dp72fYu38BQ==}
-    peerDependencies:
-      '@rasenganjs/futon': 1.0.0-beta.3
-
-  '@rasenganjs/serve@2.0.0-beta.1':
-    resolution: {integrity: sha512-vdKQWal4Dighwf1ouv3fjo9ZFDDSKnNSVfBM/0bfu/Ub5Ij7/ZB0seYYRfB2PfAZlOLCysCCo/YtwXBopLDkJg==}
+  '@rasenganjs/serve@2.0.0':
+    resolution: {integrity: sha512-jI9G2As4tsOvGjAY8I/hH8u+5+Hy7tAJSdNDBZ4BcyrrndmlwHq5DZf2GboqCzbPtOM93Esxxn3DRf68++OZOQ==}
     hasBin: true
     peerDependencies:
-      rasengan: ^2.0.0-beta.2
+      rasengan: ^2.0.0
 
   '@rolldown/binding-android-arm64@1.2.3':
     resolution: {integrity: sha512-zrJtHDcaZJ1Fp7xf4hNl+7seH9Cn/N5TwLYkhgXREtBwAd/jaqW3uqeHxpDugJLVICWg4eW44kOQEGJ1r6jCGw==}
@@ -624,8 +616,8 @@ packages:
   promise-limit@2.7.0:
     resolution: {integrity: sha512-7nJ6v5lnJsXwGprnGXga4wx6d1POjvi5Qmf1ivTRxTjH4Z/9Czja/UCMLVmB9N93GeWOU93XaFaEt6jbuoagNw==}
 
-  rasengan@2.0.0-beta.3:
-    resolution: {integrity: sha512-PboX/8GX/Gq8kN2k4a1QEH5WzDki91ALM3wFBD5Q9TJFJPiuourafpgP5GJ91Ak809i4jtDLqzKfn2aPTG9OVw==}
+  rasengan@2.0.0:
+    resolution: {integrity: sha512-+iQURu7mqn6xpt4NSNc/J31gLMHcY82eLu3fo8koadmHkhylIY7UM7LAhHwg7IhLIigQttsnEXicUL/jLvkTlQ==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -634,6 +626,7 @@ packages:
       less: '*'
       react: ^19.2.7
       react-dom: ^19.2.7
+      react-router: ^8.3.0
       sass: '*'
       stylus: '*'
       vite: ^8.0.0
@@ -932,27 +925,22 @@ snapshots:
 
   '@oxc-project/types@0.143.0': {}
 
-  '@rasenganjs/futon@1.0.0-beta.3': {}
+  '@rasenganjs/futon@1.0.0': {}
 
-  '@rasenganjs/netlify@1.0.0-beta.21(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))':
+  '@rasenganjs/runtime@1.0.1(@rasenganjs/futon@1.0.0)':
     dependencies:
-      execa: 8.0.1
-      rasengan: 2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
-
-  '@rasenganjs/runtime@1.0.0-beta.3(@rasenganjs/futon@1.0.0-beta.3)':
-    dependencies:
-      '@rasenganjs/futon': 1.0.0-beta.3
+      '@rasenganjs/futon': 1.0.0
       ws: 8.21.3
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@rasenganjs/serve@2.0.0-beta.1(rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))':
+  '@rasenganjs/serve@2.0.0(rasengan@2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))':
     dependencies:
-      '@rasenganjs/futon': 1.0.0-beta.3
-      '@rasenganjs/runtime': 1.0.0-beta.3(@rasenganjs/futon@1.0.0-beta.3)
+      '@rasenganjs/futon': 1.0.0
+      '@rasenganjs/runtime': 1.0.1(@rasenganjs/futon@1.0.0)
       get-port: 7.2.0
-      rasengan: 2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
+      rasengan: 2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
       source-map-support: 0.5.21
     transitivePeerDependencies:
       - bufferutil
@@ -1352,10 +1340,10 @@ snapshots:
 
   promise-limit@2.7.0: {}
 
-  rasengan@2.0.0-beta.3(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)):
+  rasengan@2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)):
     dependencies:
-      '@rasenganjs/futon': 1.0.0-beta.3
-      '@rasenganjs/runtime': 1.0.0-beta.3(@rasenganjs/futon@1.0.0-beta.3)
+      '@rasenganjs/futon': 1.0.0
+      '@rasenganjs/runtime': 1.0.1(@rasenganjs/futon@1.0.0)
       '@vitejs/plugin-react': 6.0.5(vite@8.2.1(@types/node@26.2.0))
       chalk: 5.6.2
       commander: 11.1.0

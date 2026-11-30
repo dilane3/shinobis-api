@@ -1,6 +1,5 @@
 import { defineConfig } from 'rasengan';
 import { rasengan } from 'rasengan/plugin';
-import { configure } from '@rasenganjs/netlify';
 
 // _api/ routes (RFC-0008) require ssr: true with prerender disabled —
 // that's the only build shape that produces dist/server/api-router.js.
@@ -10,9 +9,7 @@ export default defineConfig(async () => {
     ssr: true,
     runtime: 'bun',
     vite: {
-      plugins: [rasengan({
-        adapter: configure()
-      })],
+      plugins: [rasengan()],
     },
   };
 });
