@@ -12,7 +12,7 @@
 // Workers can't satisfy ("Dynamic require of fs is not supported") — and
 // it's unneeded anyway, since Bun auto-loads `.env` for local dev and
 // every target platform injects env vars itself in production.
-import { createClient } from '@libsql/client';
+import { createClient, type Row } from '@libsql/client';
 import path from 'node:path';
 
 export type User = { id: string; name: string };
@@ -42,37 +42,58 @@ async function resolveTursoConfig(): Promise<{
   }
 }
 
-const db = createClient(await resolveTursoConfig());
+type Db = ReturnType<typeof createClient>;
 
-await db.execute(`
-  CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL
-  )
-`);
+// Cloudflare Workers forbids asynchronous I/O (connecting to Turso, here)
+// at module/global scope — it's only allowed inside a request handler.
+// So the client, the `CREATE TABLE` and the seed insert all happen lazily,
+// on the first actual call below, memoized in this module-scoped promise
+// for the lifetime of the Worker isolate.
+let dbPromise: Promise<Db> | undefined;
 
-const { rows: countRows } = await db.execute(
-  'SELECT COUNT(*) AS count FROM users'
-);
-const count = countRows[0].count as number;
+async function getDb(): Promise<Db> {
+  if (!dbPromise) {
+    dbPromise = (async () => {
+      const db = createClient(await resolveTursoConfig());
 
-if (count === 0) {
-  await db.batch([
-    { sql: 'INSERT INTO users (name) VALUES (?)', args: ['Naruto'] },
-    { sql: 'INSERT INTO users (name) VALUES (?)', args: ['Sasuke'] },
-  ]);
+      await db.execute(`
+        CREATE TABLE IF NOT EXISTS users (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL
+        )
+      `);
+
+      const { rows: countRows } = await db.execute(
+        'SELECT COUNT(*) AS count FROM users'
+      );
+      const count = countRows[0].count as number;
+
+      if (count === 0) {
+        await db.batch([
+          { sql: 'INSERT INTO users (name) VALUES (?)', args: ['Naruto'] },
+          { sql: 'INSERT INTO users (name) VALUES (?)', args: ['Sasuke'] },
+        ]);
+      }
+
+      return db;
+    })();
+  }
+
+  return dbPromise;
 }
 
-function toUser(row: { id: unknown; name: unknown }): User {
+function toUser(row: Row): User {
   return { id: String(row.id), name: String(row.name) };
 }
 
 export async function listUsers(): Promise<User[]> {
+  const db = await getDb();
   const { rows } = await db.execute('SELECT id, name FROM users ORDER BY id');
   return rows.map(toUser);
 }
 
 export async function getUser(id: string): Promise<User | undefined> {
+  const db = await getDb();
   const { rows } = await db.execute({
     sql: 'SELECT id, name FROM users WHERE id = ?',
     args: [id],
@@ -82,6 +103,7 @@ export async function getUser(id: string): Promise<User | undefined> {
 }
 
 export async function createUser(name: string): Promise<User> {
+  const db = await getDb();
   const { lastInsertRowid } = await db.execute({
     sql: 'INSERT INTO users (name) VALUES (?)',
     args: [name],
@@ -91,6 +113,7 @@ export async function createUser(name: string): Promise<User> {
 }
 
 export async function deleteUser(id: string): Promise<boolean> {
+  const db = await getDb();
   const { rowsAffected } = await db.execute({
     sql: 'DELETE FROM users WHERE id = ?',
     args: [id],
