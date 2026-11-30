@@ -13,19 +13,22 @@ importers:
         version: 0.17.4
       '@rasenganjs/serve':
         specifier: 2.0.0
-        version: 2.0.0(rasengan@2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
+        version: 2.0.0(rasengan@2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))
       dotenv:
         specifier: ^17.4.2
         version: 17.4.2
       rasengan:
         specifier: 2.0.0
-        version: 2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
+        version: 2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
       react:
         specifier: ^19.0.0
         version: 19.2.8
       react-dom:
         specifier: ^19.0.0
         version: 19.2.8(react@19.2.8)
+      react-router:
+        specifier: ^8.5.3
+        version: 8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
     devDependencies:
       '@types/node':
         specifier: '>=22.12.0'
@@ -134,6 +137,9 @@ packages:
     hasBin: true
     peerDependencies:
       rasengan: ^2.0.0
+
+  '@remix-run/route-pattern@0.22.1':
+    resolution: {integrity: sha512-czdGJWh09Lapvcqt7Vb09KlrU2PhRJ8xQaI+AItTuD9aDJ5MAgxnS38lnys6Ll+6RJEqPiaUqTwIQhVLwFvv+w==}
 
   '@rolldown/binding-android-arm64@1.2.3':
     resolution: {integrity: sha512-zrJtHDcaZJ1Fp7xf4hNl+7seH9Cn/N5TwLYkhgXREtBwAd/jaqW3uqeHxpDugJLVICWg4eW44kOQEGJ1r6jCGw==}
@@ -647,13 +653,19 @@ packages:
     peerDependencies:
       react: ^19.2.8
 
-  react-router@8.3.0:
-    resolution: {integrity: sha512-qyPMvW83jGIct3yiieisxdk9M745anqhpIMKN5m1t6yBMfgVPpt77aHOqs5fUlEJRMCGffg9BaQLH9oPVOL7xQ==}
+  react-router@8.5.3:
+    resolution: {integrity: sha512-oPYDMFH4CFeJ8n2dKvKHPAByYQhEikuvUf6OruNMuxgrq2hvZn7jz0cO/IdFW//EH1a/Vcwi84v405B2Q/gxTw==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
+      '@types/react': '>=19.2.0'
+      '@types/react-dom': '>=19.2.0'
       react: '>=19.2.7'
       react-dom: '>=19.2.7'
     peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
       react-dom:
         optional: true
 
@@ -935,16 +947,18 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@rasenganjs/serve@2.0.0(rasengan@2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))':
+  '@rasenganjs/serve@2.0.0(rasengan@2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)))':
     dependencies:
       '@rasenganjs/futon': 1.0.0
       '@rasenganjs/runtime': 1.0.1(@rasenganjs/futon@1.0.0)
       get-port: 7.2.0
-      rasengan: 2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
+      rasengan: 2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0))
       source-map-support: 0.5.21
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
+
+  '@remix-run/route-pattern@0.22.1': {}
 
   '@rolldown/binding-android-arm64@1.2.3':
     optional: true
@@ -1340,7 +1354,7 @@ snapshots:
 
   promise-limit@2.7.0: {}
 
-  rasengan@2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)):
+  rasengan@2.0.0(@types/node@26.2.0)(react-dom@19.2.8(react@19.2.8))(react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)(vite@8.2.1(@types/node@26.2.0)):
     dependencies:
       '@rasenganjs/futon': 1.0.0
       '@rasenganjs/runtime': 1.0.1(@rasenganjs/futon@1.0.0)
@@ -1353,7 +1367,7 @@ snapshots:
       ora: 7.0.1
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
-      react-router: 8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      react-router: 8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       vite: 8.2.1(@types/node@26.2.0)
     optionalDependencies:
       '@types/node': 26.2.0
@@ -1368,11 +1382,14 @@ snapshots:
       react: 19.2.8
       scheduler: 0.27.0
 
-  react-router@8.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
+  react-router@8.5.3(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
     dependencies:
+      '@remix-run/route-pattern': 0.22.1
       cookie-es: 3.1.1
       react: 19.2.8
     optionalDependencies:
+      '@types/react': 19.2.18
+      '@types/react-dom': 19.2.4(@types/react@19.2.18)
       react-dom: 19.2.8(react@19.2.8)
 
   react@19.2.8: {}
